@@ -17,7 +17,7 @@ function getClientIp(req: NextRequest): string {
 function buildFallbackReply(question: string): string {
   const q = question.toLowerCase();
   if (q.includes("contact") || q.includes("phone") || q.includes("email")) {
-    return `You can reach Rijul Jain directly via phone at ${RIJUL_PROFILE.phoneDisplay}, email at ${RIJUL_PROFILE.email}, or explore all 10 of his live systems in Rijul's Portfolio at ${RIJUL_PROFILE.livePortfolioUrl}.`;
+    return `You can reach Rijul Jain directly via phone at ${RIJUL_PROFILE.phoneDisplay}, email at ${RIJUL_PROFILE.email}, or explore all 11 of his live systems in Rijul's Portfolio at ${RIJUL_PROFILE.livePortfolioUrl}.`;
   }
   if (q.includes("phd") || q.includes("master") || q.includes("future") || q.includes("goal")) {
     return `Rijul is currently in his 1st year (Semester 2) at ${RIJUL_PROFILE.university} studying Computer Science & Bioscience. His roadmap is to pursue a Master's in CS & Bioscience and then a PhD in computational biology / related fields outside India.`;
@@ -27,9 +27,9 @@ function buildFallbackReply(question: string): string {
   }
   if (q.includes("bio") || q.includes("project") || q.includes("build") || q.includes("trip") || q.includes("widget")) {
     const names = FLAGSHIP_PROJECTS.map((p) => p.name).join(", ");
-    return `Rijul has built 10 flagship full-stack AI, Spatial & Bioscience systems: ${names}. They span live scientific databases (Ensembl, ClinVar, NCBI Virus, RCSB PDB 3D, PubMed), Turf.js PWA geospatial routing, and a Supabase-synced Windows desktop widget.`;
+    return `Rijul has built 11 flagship full-stack AI, Spatial, FinTech & Bioscience systems: ${names}. They span live scientific databases (Ensembl, ClinVar, NCBI Virus, RCSB PDB 3D, PubMed), Turf.js PWA geospatial routing, real-time Supabase FinTech expense splitting, and a Supabase-synced Windows desktop widget.`;
   }
-  return `Welcome to Rijul's Portfolio! Rijul Jain is a 1st-year (Semester 2) Computer Science & Bioscience student at ${RIJUL_PROFILE.university}. He plays every sport, has built 10 flagship AI, Spatial & Computational Biology systems, and aims to pursue a Master's and international PhD outside India.`;
+  return `Welcome to Rijul's Portfolio! Rijul Jain is a 1st-year (Semester 2) Computer Science & Bioscience student at ${RIJUL_PROFILE.university}. He plays every sport, has built 11 flagship AI, Spatial, FinTech & Computational Biology systems, and aims to pursue a Master's and international PhD outside India.`;
 }
 
 export async function POST(req: NextRequest) {

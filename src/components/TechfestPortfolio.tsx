@@ -47,12 +47,13 @@ const DOMAINS = [
   "HealthTech",
   "EdTech & AI",
   "Spatial & Desktop",
+  "FinTech & PWA",
 ] as const;
 type DomainFilter = (typeof DOMAINS)[number];
 
 const CONCIERGE_PROMPTS = [
   "What is Rijul studying right now?",
-  "Tell me about his 10 flagship projects.",
+  "Tell me about his 11 flagship projects.",
   "What are his Master's & PhD goals?",
   "What sports and achievements does he have?",
 ];
@@ -74,7 +75,7 @@ export default function TechfestPortfolio() {
   // AI Concierge state
   const [conciergeInput, setConciergeInput] = useState<string>("");
   const [conciergeAnswer, setConciergeAnswer] = useState<string>(
-    "Welcome to Rijul's Portfolio. Ask anything about Rijul Jain's CS × Bioscience journey at Uka Tarsadia University, his 10 flagship systems, sports achievements, or international PhD roadmap."
+    "Welcome to Rijul's Portfolio. Ask anything about Rijul Jain's CS × Bioscience journey at Uka Tarsadia University, his 11 flagship systems, sports achievements, or international PhD roadmap."
   );
   const [conciergeEngine, setConciergeEngine] = useState<string>(
     "Portfolio Telemetry Ready"
@@ -186,7 +187,7 @@ export default function TechfestPortfolio() {
               { href: "#identity", label: "01. Identity" },
               { href: "#trajectory", label: "02. Trajectory" },
               { href: "#achievements", label: "03. Arena" },
-              { href: "#pavilions", label: "04. 10 Projects" },
+              { href: "#pavilions", label: "04. 11 Projects" },
               { href: "#concierge", label: "05. AI Guide" },
               { href: "#comms", label: "06. Comms" },
             ].map((item) => (
@@ -269,7 +270,7 @@ export default function TechfestPortfolio() {
                 className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:brightness-110"
               >
                 <Cpu className="h-4 w-4" />
-                Explore All 10 Flagship Systems
+                Explore All 11 Flagship Systems
               </a>
               <a
                 href="#concierge"
@@ -282,7 +283,7 @@ export default function TechfestPortfolio() {
                 href="#pavilions"
                 className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-950/80 px-5 py-3 text-sm font-semibold text-slate-300 transition hover:border-emerald-400 hover:text-white"
               >
-                Live Apps (10)
+                Live Apps (11)
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
@@ -290,7 +291,7 @@ export default function TechfestPortfolio() {
             {/* Live HUD Telemetry Strip */}
             <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {[
-                { label: "Flagship Builds", value: "10+", accent: "text-cyan-300" },
+                { label: "Flagship Builds", value: "11+", accent: "text-cyan-300" },
                 { label: "Sports Played", value: "ALL", accent: "text-emerald-300" },
                 { label: "Current Term", value: "SEM 02", accent: "text-amber-300" },
                 { label: "Horizon", value: "PhD ABROAD", accent: "text-violet-300" },
@@ -462,7 +463,7 @@ export default function TechfestPortfolio() {
           </div>
         </section>
 
-        {/* SECTION 4: THE 10 FLAGSHIP PROJECTS */}
+        {/* SECTION 4: THE 11 FLAGSHIP PROJECTS */}
         <section id="pavilions" className="py-24">
           <motion.div
             initial={{ opacity: 0, y: 28 }}
@@ -476,7 +477,7 @@ export default function TechfestPortfolio() {
                 SECTOR 04 // RIJUL&apos;S PORTFOLIO SHOWCASE
               </div>
               <h2 className="mt-2 text-3xl font-bold text-white sm:text-4xl">
-                10 Flagship AI, Spatial &amp; Bioscience Systems
+                11 Flagship AI, Spatial &amp; Bioscience Systems
               </h2>
               <p className="mt-2 max-w-xl text-sm text-slate-400">
                 Click any pavilion card to inspect its live scientific APIs,
@@ -531,6 +532,8 @@ export default function TechfestPortfolio() {
                         ? "rgba(56, 189, 248, 0.22)"
                         : proj.domain === "Spatial & Desktop"
                         ? "rgba(245, 158, 11, 0.22)"
+                        : proj.domain === "FinTech & PWA"
+                        ? "rgba(52, 211, 153, 0.22)"
                         : "rgba(167, 139, 250, 0.22)"
                     }
                     className="flex h-full flex-col justify-between p-5"
@@ -742,7 +745,7 @@ export default function TechfestPortfolio() {
                     Live App Suite
                   </span>
                   <div className="mt-2 text-lg font-bold text-white">
-                    10 Deployed Systems
+                    11 Deployed Systems
                   </div>
                 </div>
                 <a

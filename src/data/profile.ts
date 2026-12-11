@@ -4,7 +4,12 @@ export interface FlagshipProject {
   name: string;
   repo: string;
   liveUrl: string;
-  domain: "Bioinformatics" | "HealthTech" | "EdTech & AI" | "Spatial & Desktop";
+  domain:
+    | "Bioinformatics"
+    | "HealthTech"
+    | "EdTech & AI"
+    | "Spatial & Desktop"
+    | "FinTech & PWA";
   tagline: string;
   description: string;
   stack: string[];
@@ -91,10 +96,10 @@ export const ACHIEVEMENTS = [
   },
   {
     code: "ACH-03 // FLAGSHIP SUITE",
-    title: "10 Production AI, Geo & Bio Systems",
-    badge: "10 Core Builds",
+    title: "11 Production AI, Bio & PWA Systems",
+    badge: "11 Core Builds",
     description:
-      "Architected 10 distinct applications spanning Ensembl, ClinVar, NCBI Virus, PubMed, RCSB PDB 3D, Gemini Vision OCR, Turf.js PWA routing, Supabase Cloud Sync, and a native C#/WPF Windows widget.",
+      "Architected 11 distinct applications spanning Ensembl, ClinVar, NCBI Virus, PubMed, RCSB PDB 3D, Gemini Vision OCR, Turf.js PWA routing, real-time Supabase Cloud Sync, FinTech UPI debt settlement, and a native C#/WPF Windows widget.",
     tags: ["Ensembl & NCBI", "Supabase Sync", "Turf.js PWA", "WPF Desktop"],
   },
   {
@@ -237,5 +242,19 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
       "Lightweight Windows desktop organizer stored on D: with local SQLite, WinMM voice WAV dictation, Gemini auto-sorting, midnight Failed-to-Do rollover, 6-day Archive restore, and live Supabase RLS sync to phone browsers.",
     stack: ["C# / WPF (.NET)", "SQLite + WinMM", "Supabase RLS", "Gemini AI"],
     highlight: "Offline-resilient sync queue mirrors tasks between Windows desktop and phone at studydumps-ai.vercel.app.",
+  },
+  {
+    id: "11",
+    code: "SYS-11 // FINTECH & PWA",
+    name: "TripSplit — Real-Time Expense Splitter",
+    repo: "tripsplit",
+    liveUrl: "https://tripsplit-khaki.vercel.app",
+    domain: "FinTech & PWA",
+    tagline: "Mobile-First Real-Time Group Expense & UPI Settlement PWA",
+    description:
+      "Installable Next.js PWA powered by Supabase Realtime and Admin RLS for group trips, featuring bill-by-bill mutual auto-cancellation, greedy minimum UPI transfer plans, round-by-round anti-scam proof history, and an Admin-only whole-rupee Savings Jar.",
+    stack: ["Next.js 15", "Supabase Realtime", "Admin RLS", "PWA"],
+    highlight:
+      "Live read-only view across 8 phones with instant debt auto-offset & transparent audit ledger.",
   },
 ];
