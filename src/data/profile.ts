@@ -9,7 +9,8 @@ export interface FlagshipProject {
     | "HealthTech"
     | "EdTech & AI"
     | "Spatial & Desktop"
-    | "FinTech & PWA";
+    | "FinTech & PWA"
+    | "Creative Web";
   tagline: string;
   description: string;
   stack: string[];
@@ -96,11 +97,11 @@ export const ACHIEVEMENTS = [
   },
   {
     code: "ACH-03 // FLAGSHIP SUITE",
-    title: "11 Production AI, Bio & PWA Systems",
-    badge: "11 Core Builds",
+    title: "14 Production AI, Bio & PWA Systems",
+    badge: "14 Core Builds",
     description:
-      "Architected 11 distinct applications spanning Ensembl, ClinVar, NCBI Virus, PubMed, RCSB PDB 3D, Gemini Vision OCR, Turf.js PWA routing, real-time Supabase Cloud Sync, FinTech UPI debt settlement, and a native C#/WPF Windows widget.",
-    tags: ["Ensembl & NCBI", "Supabase Sync", "Turf.js PWA", "WPF Desktop"],
+      "Architected 14 distinct applications spanning Ensembl, ClinVar, NCBI Virus, PubMed, RCSB PDB 3D, FreeSurfer 3D Neuroplasticity + RAG/ML, Retinal ML Vision (95.23% acc), Gemini Vision OCR, ArcGIS/Turf.js PWA routing, real-time Supabase Cloud Sync, FinTech UPI settlement, and a native C#/WPF Windows widget.",
+    tags: ["Ensembl & NCBI", "3D Brain + RAG/ML", "Retinal ML Vision", "Supabase Sync"],
   },
   {
     code: "ACH-04 // SECURITY",
@@ -224,11 +225,11 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     repo: "trip-geometry-planner",
     liveUrl: "https://trip-geometry-planner.vercel.app",
     domain: "Spatial & Desktop",
-    tagline: "Zero-DB Leaflet & Turf.js Route Corridor & Triangle Analyzer",
+    tagline: "India-Focused ArcGIS, Leaflet & Turf.js Corridor Analyzer",
     description:
-      "Installable static PWA combining interactive OpenStreetMap routing, live GPS pins, Nominatim autocomplete, linear corridor vs triangle detection, convex-hull visiting order, and instant URL-encoded trip sharing.",
-    stack: ["Leaflet.js", "Turf.js", "Nominatim API", "PWA + URL Sync"],
-    highlight: "Analyzes linear corridors (<2.5 km deviation) vs triangle loops purely client-side with zero API keys.",
+      "Installable static PWA combining interactive OpenStreetMap routing, live GPS pins, CORS-safe India ArcGIS + Nominatim mall/place autocomplete, linear corridor vs triangle detection, convex-hull visiting order, and instant URL-encoded trip sharing.",
+    stack: ["Leaflet.js", "Turf.js", "ArcGIS + Nominatim", "PWA + URL Sync"],
+    highlight: "Finds malls & landmarks across India and analyzes corridors (<2.5 km deviation) vs triangle loops purely client-side.",
   },
   {
     id: "10",
@@ -250,11 +251,53 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     repo: "tripsplit",
     liveUrl: "https://tripsplit-khaki.vercel.app",
     domain: "FinTech & PWA",
-    tagline: "Mobile-First Real-Time Group Expense & UPI Settlement PWA",
+    tagline: "Group Expense, Pre-Trip Advance & UPI Settlement PWA",
     description:
-      "Installable Next.js PWA powered by Supabase Realtime and Admin RLS for group trips, featuring bill-by-bill mutual auto-cancellation, greedy minimum UPI transfer plans, round-by-round anti-scam proof history, and an Admin-only whole-rupee Savings Jar.",
+      "Installable Next.js PWA engineered for group trips with mutual auto-cancellation, greedy minimum UPI transfer plans, pre-trip Advance / Pre-payment tracking, dynamic Extra Friends tabs, random-person Split Among chips, round-by-round anti-scam proof history, and an Admin-only Savings Jar.",
     stack: ["Next.js 15", "Supabase Realtime", "Admin RLS", "PWA"],
     highlight:
-      "Live read-only view across 8 phones with instant debt auto-offset & transparent audit ledger.",
+      "Includes pre-trip advances, extra friend tabs, and ad-hoc split chips. (Note: original Supabase slot moved to NeuroPulse 3D.)",
+  },
+  {
+    id: "12",
+    code: "SYS-12 // MEDICAL VISION ML",
+    name: "RetinaScan AI",
+    repo: "diabetic-retinopathy",
+    liveUrl: "https://diabetic-retinopathy-eight.vercel.app",
+    domain: "HealthTech",
+    tagline: "Diabetic Retinopathy 5-Stage Screening App (95.23% Accuracy)",
+    description:
+      "Interactive FastAPI + ML retinal screening platform trained on 80% (2,929 images) of diabetic-retinopathy-224x224-2019-data and evaluated on the unseen 20% holdout split (733 images) across No_DR, Mild, Moderate, Severe, and Proliferate_DR.",
+    stack: ["FastAPI", "ML / Vision", "Python (uv)", "HTML/CSS/JS"],
+    highlight:
+      "Achieves 95.23% accuracy and 0.9841 ROC-AUC with drag-and-drop uploads, confidence gauge, and unseen test-split explorer.",
+  },
+  {
+    id: "13",
+    code: "SYS-13 // NEURO & 3D AI",
+    name: "NeuroPulse 3D",
+    repo: "neuropulse-3d",
+    liveUrl: "https://neuropulse-3d.vercel.app",
+    domain: "Bioinformatics",
+    tagline: "Minimalistic 3D Brain Plasticity, Habits, RAG & ML Visualizer",
+    description:
+      "Interactive FreeSurfer/AAL 3D brain visualization in a matte-black studio theme with pinpoint focal nodes, 2-hour physiological cooling decay, Supabase-synced positive/negative habits (including Screen Time), a 7-day diverging balance graph, habit accuracy tracker, RAG DOI citations, and OLS/EWMA goal finish-date prediction.",
+    stack: ["Three.js / R3F", "Supabase Realtime", "RAG + OLS/EWMA ML", "React + Vite"],
+    highlight:
+      "Tracks positive study/sport habits vs negative screen time and predicts book/video finish dates from real daily pace.",
+  },
+  {
+    id: "14",
+    code: "SYS-14 // CREATIVE WEB",
+    name: "Love Mosaic — 200+ Languages",
+    repo: "love-mosaic",
+    liveUrl: "https://love-mosaic-phi.vercel.app",
+    domain: "Creative Web",
+    tagline: "100% Client-Side Multilingual Typographic Photo Mosaic",
+    description:
+      "Browser-only HTML5 Canvas art engine that transforms uploaded couple portraits into high-resolution typographic mosaics rendered strictly out of 'I love you' in 200+ real-world languages with drag-and-drop upload and PNG download.",
+    stack: ["HTML5 Canvas", "JavaScript", "Glassmorphism UI", "200+ Languages"],
+    highlight:
+      "Runs 100% client-side with zero uploads to any server, instant live controls, and exportable high-res PNG output.",
   },
 ];
