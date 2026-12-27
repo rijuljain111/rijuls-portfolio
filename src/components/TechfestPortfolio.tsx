@@ -19,7 +19,10 @@ import {
   Dna,
   Globe2,
   GraduationCap,
+  GitBranch,
+  KeyRound,
   Loader2,
+  Lock,
   Mail,
   MessageSquareCode,
   Phone,
@@ -281,10 +284,13 @@ export default function TechfestPortfolio() {
                 Ask AI Guide
               </a>
               <a
-                href="#pavilions"
+                href={RIJUL_PROFILE.githubProfileUrl}
+                target="_blank"
+                rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-950/80 px-5 py-3 text-sm font-semibold text-slate-300 transition hover:border-emerald-400 hover:text-white"
               >
-                Live Apps ({FLAGSHIP_PROJECTS.length})
+                <GitBranch className="h-4 w-4 text-emerald-400" />
+                GitHub ({RIJUL_PROFILE.publicReposCount} Public Repos)
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
@@ -292,9 +298,9 @@ export default function TechfestPortfolio() {
             {/* Live HUD Telemetry Strip */}
             <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {[
-                { label: "Flagship Builds", value: `${FLAGSHIP_PROJECTS.length}+`, accent: "text-cyan-300" },
-                { label: "Sports Played", value: "ALL", accent: "text-emerald-300" },
-                { label: "Current Term", value: "SEM 02", accent: "text-amber-300" },
+                { label: "Flagship Systems", value: `${FLAGSHIP_PROJECTS.length}`, accent: "text-cyan-300" },
+                { label: "Public GitHub", value: `${RIJUL_PROFILE.publicReposCount}`, accent: "text-emerald-300" },
+                { label: "Sports Played", value: "ALL", accent: "text-amber-300" },
                 { label: "Horizon", value: "PhD ABROAD", accent: "text-violet-300" },
               ].map((stat) => (
                 <div
@@ -546,7 +552,29 @@ export default function TechfestPortfolio() {
                         <span className="font-mono text-[10px] font-bold tracking-wider text-cyan-400">
                           {proj.code}
                         </span>
-                        <ArrowUpRight className="h-4 w-4 text-slate-500" />
+                        <span
+                          className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-wide ${
+                            proj.access === "public-byok"
+                              ? "border-amber-500/40 bg-amber-500/10 text-amber-300"
+                              : proj.access === "private"
+                              ? "border-slate-700 bg-slate-900 text-slate-400"
+                              : "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
+                          }`}
+                        >
+                          {proj.access === "public-byok" ? (
+                            <>
+                              <KeyRound className="h-2.5 w-2.5" />
+                              BYOK
+                            </>
+                          ) : proj.access === "private" ? (
+                            <>
+                              <Lock className="h-2.5 w-2.5" />
+                              Private
+                            </>
+                          ) : (
+                            "Public"
+                          )}
+                        </span>
                       </div>
                       <h3 className="text-lg font-bold text-white">
                         {proj.name}
@@ -570,16 +598,30 @@ export default function TechfestPortfolio() {
                           </span>
                         ))}
                       </div>
-                      <a
-                        href={proj.liveUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-500/25"
-                      >
-                        Launch Live App
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </a>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <a
+                          href={proj.liveUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-flex items-center gap-1 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-2.5 py-1.5 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-500/25"
+                        >
+                          Live App
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                        {proj.githubUrl && (
+                          <a
+                            href={proj.githubUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900/80 px-2.5 py-1.5 text-xs font-semibold text-slate-300 transition hover:border-emerald-400 hover:text-white"
+                          >
+                            <GitBranch className="h-3 w-3" />
+                            Code
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </TiltSpotlightCard>
                 </motion.div>
@@ -683,7 +725,7 @@ export default function TechfestPortfolio() {
               mentorship, and full-stack AI engineering teams.
             </p>
 
-            <div className="mt-7 grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div className="mt-7 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
               {/* Phone */}
               <div className="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-950/80 p-5">
                 <div>
@@ -748,7 +790,7 @@ export default function TechfestPortfolio() {
                     Live App Suite
                   </span>
                   <div className="mt-2 text-lg font-bold text-white">
-                    {FLAGSHIP_PROJECTS.length} Deployed Systems
+                    {FLAGSHIP_PROJECTS.length} Flagship Systems
                   </div>
                 </div>
                 <a
@@ -756,6 +798,28 @@ export default function TechfestPortfolio() {
                   className="mt-4 inline-flex items-center gap-1.5 self-start rounded-lg border border-violet-500/40 bg-violet-500/15 px-3 py-1.5 text-xs font-semibold text-violet-200 hover:bg-violet-500/30"
                 >
                   Open Live Apps
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              </div>
+
+              {/* GitHub Profile */}
+              <div className="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-950/80 p-5">
+                <div>
+                  <span className="flex items-center gap-2 font-mono text-xs uppercase text-amber-400">
+                    <GitBranch className="h-4 w-4" />
+                    GitHub Profile
+                  </span>
+                  <div className="mt-2 text-lg font-bold text-white">
+                    {RIJUL_PROFILE.publicReposCount} Public Repos
+                  </div>
+                </div>
+                <a
+                  href={RIJUL_PROFILE.githubProfileUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-4 inline-flex items-center gap-1.5 self-start rounded-lg border border-amber-500/40 bg-amber-500/15 px-3 py-1.5 text-xs font-semibold text-amber-200 hover:bg-amber-500/30"
+                >
+                  @{RIJUL_PROFILE.handle}
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </div>
@@ -830,19 +894,36 @@ export default function TechfestPortfolio() {
                 ))}
               </div>
 
-              <div className="mt-5 flex items-center justify-between border-t border-slate-800 pt-4 text-xs">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-4 text-xs">
                 <span className="font-mono text-slate-400">
-                  Live: {selectedProject.liveUrl.replace("https://", "")}
+                  {selectedProject.access === "public-byok"
+                    ? "Public repo • Bring your own Gemini key"
+                    : selectedProject.access === "private"
+                    ? "Private repository / local app"
+                    : "Public repo • Zero API key needed"}
                 </span>
-                <a
-                  href={selectedProject.liveUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 font-semibold text-cyan-300 hover:text-cyan-200"
-                >
-                  Open Live Website
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
+                <div className="flex items-center gap-3">
+                  {selectedProject.githubUrl && (
+                    <a
+                      href={selectedProject.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 font-semibold text-slate-300 hover:text-white"
+                    >
+                      <GitBranch className="h-3.5 w-3.5" />
+                      GitHub Repo
+                    </a>
+                  )}
+                  <a
+                    href={selectedProject.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 font-semibold text-cyan-300 hover:text-cyan-200"
+                  >
+                    Open Live Website
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                </div>
               </div>
             </motion.div>
           </motion.div>
