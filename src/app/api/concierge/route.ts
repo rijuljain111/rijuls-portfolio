@@ -5,7 +5,7 @@ import {
   RIJUL_PROFILE,
   TIMELINE_NODES,
 } from "@/data/profile";
-import { askGeminiText, hasGeminiKey } from "@/server/gemini";
+import { askGeminiText } from "@/server/gemini";
 import { checkRateLimit } from "@/server/rateLimit";
 
 function getClientIp(req: NextRequest): string {
@@ -61,10 +61,13 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  if (!hasGeminiKey()) {
+  const userApiKey = (req.headers.get("x-gemini-api-key") || "").trim();
+  const userModel = req.headers.get("x-gemini-model") || undefined;
+
+  if (!userApiKey) {
     return NextResponse.json({
       answer: buildFallbackReply(question),
-      poweredBy: "Built-in Telemetry Profile",
+      poweredBy: "Built-in Telemetry Profile (Add your Gemini key for live AI)",
     });
   }
 
@@ -77,12 +80,14 @@ export async function POST(req: NextRequest) {
     });
 
     const answer = await askGeminiText({
+      apiKey: userApiKey,
+      model: userModel,
       systemInstruction: `You are the official AI Guide for Rijul's Portfolio.
 Answer visitors, professors, and hackathon judges concisely (2-4 sharp sentences), accurately, and warmly using ONLY the factual profile data below. Never invent degrees, internships, or unverified claims.`,
       prompt: `Profile Data:\n${context}\n\nVisitor Question: ${question}`,
     });
 
-    return NextResponse.json({ answer, poweredBy: "Gemini Server Concierge" });
+    return NextResponse.json({ answer, poweredBy: "Gemini (Your API Key)" });
   } catch {
     return NextResponse.json({
       answer: buildFallbackReply(question),
