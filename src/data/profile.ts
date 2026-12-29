@@ -6,7 +6,7 @@ export interface FlagshipProject {
   name: string;
   repo: string;
   githubUrl?: string;
-  liveUrl: string;
+  liveUrl?: string;
   access: ProjectAccess;
   domain:
     | "Bioinformatics"
@@ -25,7 +25,7 @@ export const RIJUL_PROFILE = {
   name: "Rijul Jain",
   handle: "rijuljain111",
   githubProfileUrl: "https://github.com/rijuljain111",
-  publicReposCount: 24,
+  publicReposCount: 25,
   university: "Uka Tarsadia University, Bardoli",
   location: "Bardoli, Gujarat, India",
   academicStage: "1st Year • Completed Semester 1 • Currently in Semester 2",
@@ -96,26 +96,26 @@ export const ACHIEVEMENTS = [
   {
     code: "ACH-02 // ENGINEERING",
     title: "Prolific Full-Stack & Creative Web Architect",
-    badge: "24 Public GitHub Repos",
+    badge: "25 Public GitHub Repos",
     description:
-      "Built and shipped 24 public GitHub repositories and 22+ live Vercel web apps spanning Next.js 15, Three.js WebGL, MediaPipe 3D computer vision, zero-dependency kinetic audio engines, and responsive dark-mode interfaces.",
-    tags: ["Next.js 15", "Three.js WebGL", "MediaPipe CV", "TypeScript", "Vercel"],
+      "Built and shipped 25 public GitHub repositories (including profile README rijuljain111) and 22+ live Vercel web apps spanning Next.js 15, Three.js GLSL shaders, MediaPipe 3D computer vision, zero-dependency kinetic audio engines, and responsive dark-mode interfaces.",
+    tags: ["Next.js 15", "Three.js GLSL", "MediaPipe CV", "TypeScript", "Vercel"],
   },
   {
     code: "ACH-03 // FLAGSHIP SUITE",
-    title: "23 Production AI, Bio, Vision & Audio Systems",
-    badge: "23 Core Builds",
+    title: "24 Production AI, Bio, Vision & Audio Systems",
+    badge: "24 Core Builds",
     description:
-      "Architected 23 distinct applications spanning Ensembl, ClinVar, NCBI Virus, PubMed, RCSB PDB 3D, NeuroOrbit (3D Brain + Obsidian/NotebookLM/Anki Second Brain), Retinal ML Vision (95.23% acc), MediaPipe X-Ray & String-Art WebGL, SMTC Desktop Lyrics 1–3, ArcGIS/Turf.js PWA routing, FinTech UPI splitting, and a C#/WPF desktop widget.",
-    tags: ["Ensembl & NCBI", "NeuroOrbit 3D", "MediaPipe CV", "SMTC Lyrics"],
+      "Architected 24 distinct applications spanning Ensembl, ClinVar, NCBI Virus, PubMed, RCSB PDB 3D, NeuroOrbit (3D Brain + Second Brain), StudyDumps AI 2.0 (Milky Way Multiverse Core + Chronometer), APTOS 2019 Retinal ML Vision (95.23% acc), MediaPipe X-Ray & String-Art WebGL, SMTC Desktop Lyrics 1–3, ArcGIS/Turf.js PWA routing, FinTech UPI splitting, and a C#/WPF desktop widget.",
+    tags: ["Ensembl & NCBI", "NeuroOrbit 3D", "Multiverse GLSL", "MediaPipe CV"],
   },
   {
     code: "ACH-04 // OPEN SOURCE & BYOK",
     title: "Bring-Your-Own-Key (BYOK) Security Architecture",
     badge: "Zero Leaked Keys",
     description:
-      "Converted every public AI web app to strict visitor BYOK mode — users supply their own free Gemini key in browser localStorage with zero author keys stored in code or public Vercel envs. Only StudyDumps stays private.",
-    tags: ["Visitor BYOK", "Zero Secrets", "24 Public Repos", "Rate Limiting"],
+      "Converted every public AI web app to strict visitor BYOK mode — users supply their own free Gemini key in browser localStorage with zero author keys stored in code or public Vercel envs. Only StudyDumps v1 (private repo + widget) and v2 (local demo) stay private.",
+    tags: ["Visitor BYOK", "Zero Secrets", "25 Public Repos", "Rate Limiting"],
   },
 ];
 
@@ -295,10 +295,10 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     domain: "HealthTech",
     tagline: "Diabetic Retinopathy 5-Stage Screening App (95.23% Accuracy)",
     description:
-      "Interactive FastAPI + ML retinal screening platform trained on 80% (2,929 images) of diabetic-retinopathy-224x224-2019-data and evaluated on the unseen 20% holdout split (733 images) across No_DR, Mild, Moderate, Severe, and Proliferate_DR.",
-    stack: ["FastAPI", "ML / Vision", "Python (uv)", "Zero-Key"],
+      "Interactive FastAPI + ONNX ResNet18 retinal screening app trained on 80% (2,929 images) of APTOS 2019 Blindness Detection (Aravind Eye Hospital / sovitrath diabetic-retinopathy-224x224-2019-data) and evaluated on the unseen 20% holdout split (733 images) across No_DR, Mild, Moderate, Severe, and Proliferate_DR.",
+    stack: ["FastAPI", "ONNX ResNet18", "APTOS 2019", "Zero-Key"],
     highlight:
-      "Achieves 95.23% accuracy and 0.9841 ROC-AUC with drag-and-drop uploads, confidence gauge, and unseen test-split explorer.",
+      "95.23% accuracy & 0.9841 ROC-AUC running ~44.7 MB resnet18.onnx on Vercel with drag-and-drop uploads and holdout explorer.",
   },
   {
     id: "13",
@@ -346,7 +346,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
       "Fuses NeuroPulse 3D's 24-region anatomical GLB brain with OrbitBrain's planetary knowledge graph, Markdown vault, BM25 RAG research studio, SM-2 flashcards, and 5-step PDF pipeline into one cross-linked workspace.",
     stack: ["React 19 + Vite", "Three.js / R3F", "BM25 RAG + SM-2", "IndexedDB"],
     highlight:
-      "Flashcard reviews, PDF ingestion & graph nodes directly fire live LTP pulses inside the 3D brain (46/46 Vitest passing).",
+      "Local-only IndexedDB vault; flashcard reviews, PDF ingestion & graph nodes fire live LTP pulses inside the 3D brain (46/46 Vitest passing, React #310 fix verified live).",
   },
   {
     id: "16",
@@ -466,7 +466,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     name: "SORRY_LETTER — 111 Languages",
     repo: "sorry-letter",
     githubUrl: "https://github.com/rijuljain111/sorry-letter",
-    liveUrl: "https://sorry-letter-umber-delta.vercel.app",
+    liveUrl: "https://sorry-letter-rijul-jain.vercel.app",
     access: "public-free",
     domain: "Creative Web",
     tagline: "Cinematic 3x-Scale Multilingual Typographic Portrait Reel",
@@ -475,5 +475,19 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     stack: ["HTML5 Canvas 3x", "111 Languages", "Reel Timeline", "Zero-Key"],
     highlight:
       "Interactive WORD/PORTRAIT/EYES/LIPS chapters, Spacebar reel sequence, B&W/Sepia/Color tones, and high-res PNG download.",
+  },
+  {
+    id: "24",
+    code: "SYS-24 // MULTIVERSE FOCUS OS",
+    name: "StudyDumps AI 2.0",
+    repo: "studydumps-ai-v2 (Local Beta)",
+    access: "private",
+    domain: "EdTech & AI",
+    tagline: "7-Page Multiverse Galaxy Command Core, Chronometer & Brain-Dump OS",
+    description:
+      "Clean-room Next.js 15 rebuild fusing StudyDumps v1 voice triage & 6-day restore archive with a 4-arm GLSL Milky Way + 3-satellite multiverse Command Core, 60-tick breathing-aurora Focus Chronometer, Week/Subject Planner, Progress Constellation, Markdown Notes, and Realtime Supabase sync.",
+    stack: ["Next.js 15", "Three.js GLSL", "Supabase Realtime", "Local Beta"],
+    highlight:
+      "Persistent drift-free timer survives reloads; 4,200-star Milky Way + Fresnel prism hub, optional BYOK Gemini models/3.5-flash (FocusFlow-inspired concept).",
   },
 ];

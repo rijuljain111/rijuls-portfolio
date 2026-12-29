@@ -4,7 +4,7 @@
 
 > **Live App:** [https://rijul-jain.vercel.app](https://rijul-jain.vercel.app)
 
-Interactive 3D WebGL personal portfolio for **Rijul Jain** (1st Year, Semester 2 — Computer Science & Bioscience at Uka Tarsadia University, Bardoli, Gujarat, India), uniting **23 flagship builds** (**24 public GitHub repos**) across Bioinformatics, HealthTech, EdTech & AI, Spatial & Desktop, FinTech & PWA, and Creative Web with a **Bring-Your-Own-Key (BYOK)** Gemini AI Portfolio Guide.
+Interactive 3D WebGL personal portfolio for **Rijul Jain** (1st Year, Semester 2 — Computer Science & Bioscience at Uka Tarsadia University, Bardoli, Gujarat, India), uniting **24 flagship builds** (**25 public GitHub repos**) across Bioinformatics, HealthTech, EdTech & AI, Spatial & Desktop, FinTech & PWA, and Creative Web with a **Bring-Your-Own-Key (BYOK)** Gemini AI Portfolio Guide.
 
 ---
 
@@ -34,7 +34,7 @@ Visitors can ask natural-language questions about Rijul's background, projects, 
 
 ---
 
-## Featured Systems (23 Builds)
+## Featured Systems (24 Builds)
 
 | # | Project | Domain | Access | Live Link |
 | --- | --- | --- | --- | --- |
@@ -49,7 +49,7 @@ Visitors can ask natural-language questions about Rijul's background, projects, 
 | 09 | **Trip Geometry Planner** | Spatial & Desktop | Public (Zero-Key) | [trip-geometry-planner.vercel.app](https://trip-geometry-planner.vercel.app) |
 | 10 | **StudyDumps Desktop Widget + Sync** | Spatial & Desktop | Private (Local D:) | Synced to [studydumps-ai.vercel.app](https://studydumps-ai.vercel.app) |
 | 11 | **TripSplit — Real-Time Expense Splitter** | FinTech & PWA | Public (Zero-Key) | [tripsplit-khaki.vercel.app](https://tripsplit-khaki.vercel.app) |
-| 12 | **RetinaScan AI** | HealthTech | Public (Zero-Key) | [diabetic-retinopathy-eight.vercel.app](https://diabetic-retinopathy-eight.vercel.app) |
+| 12 | **RetinaScan AI (APTOS 2019)** | HealthTech | Public (Zero-Key) | [diabetic-retinopathy-eight.vercel.app](https://diabetic-retinopathy-eight.vercel.app) |
 | 13 | **NeuroPulse 3D** | Bioinformatics | Public (BYOK) | [neuropulse-3d.vercel.app](https://neuropulse-3d.vercel.app) |
 | 14 | **Love Mosaic — 200+ Languages** | Creative Web | Public (Zero-Key) | [love-mosaic-phi.vercel.app](https://love-mosaic-phi.vercel.app) |
 | 15 | **NeuroOrbit — 3D Brain × Second Brain** | Bioinformatics | Public (BYOK) | [neuroorbit.vercel.app](https://neuroorbit.vercel.app) |
@@ -60,7 +60,8 @@ Visitors can ask natural-language questions about Rijul's background, projects, 
 | 20 | **Needle Lyrics 2 — IDE & Terminal Lyrics** | Creative Web | Public (Zero-Key) | [needle-lyrics-2.vercel.app](https://needle-lyrics-2.vercel.app) |
 | 21 | **Needle Lyrics 1 — Ambient Now-Playing** | Creative Web | Public (Zero-Key) | [needle-lyrics-1.vercel.app](https://needle-lyrics-1.vercel.app) |
 | 22 | **ASCII & Dot-Matrix Video Studio** | Creative Web | Public (Zero-Key) | [ascii-video-studio-rho.vercel.app](https://ascii-video-studio-rho.vercel.app) |
-| 23 | **SORRY_LETTER — 111 Languages** | Creative Web | Public (Zero-Key) | [sorry-letter-umber-delta.vercel.app](https://sorry-letter-umber-delta.vercel.app) |
+| 23 | **SORRY_LETTER — 111 Languages** | Creative Web | Public (Zero-Key) | [sorry-letter-rijul-jain.vercel.app](https://sorry-letter-rijul-jain.vercel.app) |
+| 24 | **StudyDumps AI 2.0 (Multiverse Focus OS)** | EdTech & AI | Private (Local Beta) | Localhost Beta (No Public Repo Yet) |
 
 Domain filters: `All`, `Bioinformatics`, `HealthTech`, `EdTech & AI`, `Spatial & Desktop`, `FinTech & PWA`, `Creative Web`.
 
@@ -71,7 +72,7 @@ Domain filters: `All`, `Bioinformatics`, `HealthTech`, `EdTech & AI`, `Spatial &
 - **Framework:** Next.js `15` (App Router), React `19`, TypeScript `5.8`
 - **3D & Motion:** Three.js `0.176`, Framer Motion `12`, Lenis `1.3`
 - **Styling & Icons:** Tailwind CSS `3.4`, Lucide React
-- **AI (Optional):** Google Gemini REST API (`gemini-3.5-flash-lite`) via server-only route handler
+- **AI (Optional):** Google Gemini REST API (`gemini-3.5-flash` / `models/3.5-flash`) via server-only route handler
 
 ---
 
@@ -79,7 +80,7 @@ Domain filters: `All`, `Bioinformatics`, `HealthTech`, `EdTech & AI`, `Spatial &
 
 | Path | Responsibility |
 | --- | --- |
-| `src/data/profile.ts` | Profile bio, GitHub profile link, 4-stage academic timeline, 10 sports, and 23 `FLAGSHIP_PROJECTS` |
+| `src/data/profile.ts` | Profile bio, GitHub profile link, 4-stage academic timeline, 10 sports, and 24 `FLAGSHIP_PROJECTS` |
 | `src/components/TechfestCanvas.tsx` | Three.js procedural orbital reactor, DNA double helix, and starfield |
 | `src/components/TechfestPortfolio.tsx` | Main HUD, domain filters, BYOK/Public/Private badges, modals, and AI Concierge UI |
 | `src/components/ByokKeyBar.tsx` | Floating visitor Bring-Your-Own Gemini API key modal (`localStorage`) |
